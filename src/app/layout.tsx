@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
 import './globals.css';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Harness 控制面',
-  description: 'AI 开发治理系统 - Routa 控制面',
+  title: 'Harness V1 控制面',
+  description: 'OpenSpec + Superpowers + Harness 开发治理系统',
 };
 
 export default function RootLayout({

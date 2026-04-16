@@ -9,30 +9,51 @@ export async function GET(
   try {
     const { id } = await params;
     
-    // 获取 feature 基本信息
-    const features = await query('SELECT * FROM features WHERE id = ?', [id]);
-    const feature = (features as any[])[0];
-    
-    if (!feature) {
-      return NextResponse.json({ error: 'Feature not found' }, { status: 404 });
-    }
-    
-    // 获取 lifecycle stages
-    const stages = await query(
-      'SELECT * FROM lifecycle_stages WHERE feature_id = ? ORDER BY created_at ASC',
+    // 获取 feature
+    const features = await query(
+      `SELECT f.*, r.name as repositoryName, r.path as repositoryPath
+       FROM Feature f
+       LEFT JOIN Repository r ON f.repositoryId = r.id
+       WHERE f.id = ?`,
       [id]
     );
     
-    // 获取 evidence
+    if ((features as any[]).length === 0) {
+      return NextResponse.json({ error: 'Feature not found' }, { status: 404 });
+    }
+    
+    const feature = (features as any[])[0];
+    
+    // 获取 lifecycle stages
+    const stages = await query(
+      'SELECT * FROM LifecycleStageRecord WHERE featureId = ? ORDER BY createdAt ASC',
+      [id]
+    );
+    
+    // 获取 evidence records
     const evidence = await query(
-      'SELECT * FROM evidence WHERE feature_id = ? ORDER BY created_at DESC',
+      'SELECT * FROM EvidenceRecord WHERE featureId = ? ORDER BY createdAt DESC',
+      [id]
+    );
+    
+    // 获取 component reuse plan
+    const plans = await query(
+      'SELECT * FROM ComponentReusePlan WHERE featureId = ?',
+      [id]
+    );
+    
+    // 获取 rule hits
+    const rules = await query(
+      'SELECT * FROM RuleHit WHERE featureId = ? ORDER BY detectedAt DESC',
       [id]
     );
     
     return NextResponse.json({
-      ...feature,
-      lifecycle_stages: stages,
+      feature,
+      lifecycle: stages,
       evidence,
+      componentPlan: (plans as any[]).length > 0 ? (plans as any[])[0] : null,
+      ruleHits: rules
     });
   } catch (error) {
     console.error('Error fetching feature:', error);
@@ -40,43 +61,30 @@ export async function GET(
   }
 }
 
-// PATCH /api/features/[id] - 更新 feature
-export async function PATCH(
+// PUT /api/features/[id] - 更新 feature
+export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
     const body = await request.json();
+    const { title, currentStage, status, riskLevel, figmaUrl, prUrl, blockerSummary } = body;
     
-    const updates: string[] = [];
-    const values: any[] = [];
+    const sql = `
+      UPDATE Feature 
+      SET title = COALESCE(?, title),
+          currentStage = COALESCE(?, currentStage),
+          status = COALESCE(?, status),
+          riskLevel = COALESCE(?, riskLevel),
+          figmaUrl = COALESCE(?, figmaUrl),
+          prUrl = COALESCE(?, prUrl),
+          blockerSummary = COALESCE(?, blockerSummary),
+          updatedAt = NOW()
+      WHERE id = ?
+    `;
     
-    if (body.title !== undefined) {
-      updates.push('title = ?');
-      values.push(body.title);
-    }
-    if (body.status !== undefined) {
-      updates.push('status = ?');
-      values.push(body.status);
-    }
-    if (body.current_stage !== undefined) {
-      updates.push('current_stage = ?');
-      values.push(body.current_stage);
-    }
-    if (body.risk_level !== undefined) {
-      updates.push('risk_level = ?');
-      values.push(body.risk_level);
-    }
-    
-    if (updates.length === 0) {
-      return NextResponse.json({ error: 'No fields to update' }, { status: 400 });
-    }
-    
-    values.push(id);
-    const sql = `UPDATE features SET ${updates.join(', ')} WHERE id = ?`;
-    
-    await query(sql, values);
+    await query(sql, [title, currentStage, status, riskLevel, figmaUrl, prUrl, blockerSummary, id]);
     
     return NextResponse.json({ success: true });
   } catch (error) {
@@ -92,7 +100,14 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    await query('DELETE FROM features WHERE id = ?', [id]);
+    
+    // 删除相关记录
+    await query('DELETE FROM LifecycleStageRecord WHERE featureId = ?', [id]);
+    await query('DELETE FROM EvidenceRecord WHERE featureId = ?', [id]);
+    await query('DELETE FROM ComponentReusePlan WHERE featureId = ?', [id]);
+    await query('DELETE FROM RuleHit WHERE featureId = ?', [id]);
+    await query('DELETE FROM Feature WHERE id = ?', [id]);
+    
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Error deleting feature:', error);
