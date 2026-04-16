@@ -1,0 +1,10 @@
+{
+  "catalogVersion": "1.0.0",
+  "libraryName": "Harness 组件目录",
+  "libraryPackage": "@harness/components",
+  "projectType": "frontend-admin",
+  "generatedAt": "2026-04-16T21:00:00+08:00",
+  "defaultPriorityPolicy": "reuse_first",
+  "componentCount": 0,
+  "recommendedCoreComponents": []
+}
