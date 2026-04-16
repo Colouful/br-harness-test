@@ -1,0 +1,5 @@
+- [x] 在 `src/views/` 新增登录页面 SFC，完成布局与表单结构（含标签与主按钮）
+- [x] 在 `src/router/index.ts` 注册 `/login` 路由并指向新视图（与现有 `createWebHistory` 方式一致）
+- [x] 实现前端校验与加载态；接入 mock 异步登录（演示成功/失败分支）
+- [x] （可选）在首页或合适入口增加指向 `/login` 的链接，便于演示
+- [ ] 按 `specs/login-ui/spec.md` 手动冒烟：直达路由、校验、成功与失败路径

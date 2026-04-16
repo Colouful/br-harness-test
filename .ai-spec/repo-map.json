@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "repo-map",
+  "generated_at": "2026-04-15T07:28:15.695Z",
+  "framework": "vue",
+  "language": "TypeScript",
+  "build_tool": "Vite",
+  "package_manager": "pnpm",
+  "paths": {
+    "project_context": null,
+    "app_entry": "src/App.vue",
+    "main_entry": "src/main.ts",
+    "views_dir": "src/views",
+    "route_entry": "src/router/index.ts",
+    "route_modules_dir": null,
+    "api_dir": null,
+    "api_types_dir": null,
+    "request_config": null,
+    "mock_dir": null,
+    "store_modules_dir": null,
+    "style_entry": null
+  }
+}
