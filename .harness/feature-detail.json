@@ -1,0 +1,204 @@
+{
+  "basicInfo": {
+    "id": "feat-user-list-search-modal-optimize-20260318",
+    "title": "用户列表页筛选与弹窗编辑优化",
+    "repo": "admin-web",
+    "owner": "前端试点负责人",
+    "figmaUrl": "https://figma.example.com/file/xxxx",
+    "prUrl": "https://gitlab.example.com/admin-web/-/merge_requests/123",
+    "currentStage": "browser_verify",
+    "status": "active",
+    "riskLevel": "medium",
+    "useComponentLibrary": true
+  },
+  "lifecycle": [
+    {
+      "stage": "requirement_definition",
+      "status": "passed",
+      "startedAt": "2026-03-18T09:00:00+08:00",
+      "endedAt": "2026-03-18T09:40:00+08:00",
+      "evidenceIds": [
+        "ev-proposal-001"
+      ]
+    },
+    {
+      "stage": "design_decision",
+      "status": "passed",
+      "startedAt": "2026-03-18T09:40:00+08:00",
+      "endedAt": "2026-03-18T10:40:00+08:00",
+      "evidenceIds": [
+        "ev-design-001"
+      ]
+    },
+    {
+      "stage": "implementation",
+      "status": "passed",
+      "startedAt": "2026-03-18T10:45:00+08:00",
+      "endedAt": "2026-03-18T14:10:00+08:00",
+      "evidenceIds": [
+        "ev-task-001",
+        "ev-dev-001"
+      ]
+    },
+    {
+      "stage": "local_verify",
+      "status": "passed",
+      "startedAt": "2026-03-18T14:15:00+08:00",
+      "endedAt": "2026-03-18T14:40:00+08:00",
+      "evidenceIds": [
+        "ev-check-001"
+      ]
+    },
+    {
+      "stage": "browser_verify",
+      "status": "in_progress",
+      "startedAt": "2026-03-18T14:45:00+08:00",
+      "evidenceIds": [
+        "ev-browser-001"
+      ],
+      "blockerReason": "编辑弹窗保存路径未全部通过"
+    },
+    {
+      "stage": "code_review",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "pr_gate",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "merge_integration",
+      "status": "not_started",
+      "evidenceIds": []
+    }
+  ],
+  "docs": {
+    "proposal": {
+      "exists": true,
+      "updatedAt": "2026-03-18T09:40:00+08:00",
+      "summary": "明确了页面结构优化、组件库复用与非目标"
+    },
+    "design": {
+      "exists": true,
+      "updatedAt": "2026-03-18T10:40:00+08:00",
+      "summary": "完成查询区、列表区、弹窗区设计与组件复用策略"
+    },
+    "tasks": {
+      "exists": true,
+      "updatedAt": "2026-03-18T10:50:00+08:00",
+      "summary": "拆解为 8 个子任务，明确 Agent 分工与验证点"
+    },
+    "verification": {
+      "exists": true,
+      "updatedAt": "2026-03-18T14:50:00+08:00",
+      "summary": "本地验证通过，浏览器验证进行中"
+    },
+    "handoff": {
+      "exists": false
+    }
+  },
+  "componentReusePlan": {
+    "featureId": "feat-user-list-search-modal-optimize-20260318",
+    "enabled": true,
+    "recommendedComponents": [
+      "SearchPanel",
+      "Table",
+      "Modal",
+      "Form",
+      "Input",
+      "Select",
+      "Button"
+    ],
+    "actualComponents": [
+      "SearchPanel",
+      "Table",
+      "Modal",
+      "Form",
+      "Input",
+      "Select",
+      "Button"
+    ],
+    "missingCapabilities": [
+      "高级折叠筛选"
+    ],
+    "duplicateImplementationRisk": false,
+    "riskReason": ""
+  },
+  "executions": [
+    {
+      "agentType": "TeamLead",
+      "action": "推进阶段",
+      "summary": "已从本地验证推进到浏览器验证",
+      "createdAt": "2026-03-18T14:45:00+08:00",
+      "relatedFiles": [
+        ".harness/runtime/features/feat-user-list-search-modal-optimize-20260318.json"
+      ]
+    },
+    {
+      "agentType": "SpecAgent",
+      "action": "补全设计",
+      "summary": "补齐组件复用策略与 Figma 映射说明",
+      "createdAt": "2026-03-18T10:35:00+08:00",
+      "relatedFiles": [
+        "openspec/changes/feat-user-list-search-modal-optimize-20260318/design.md"
+      ]
+    },
+    {
+      "agentType": "DevAgent",
+      "action": "实现页面",
+      "summary": "完成查询区域与编辑弹窗重构",
+      "createdAt": "2026-03-18T14:10:00+08:00",
+      "relatedFiles": [
+        "src/pages/user/list/index.tsx",
+        "src/pages/user/list/components/UserEditModal.tsx"
+      ]
+    },
+    {
+      "agentType": "QAReviewAgent",
+      "action": "执行验证",
+      "summary": "本地验证通过，浏览器验证发现编辑保存路径仍需补充断言",
+      "createdAt": "2026-03-18T14:50:00+08:00",
+      "relatedFiles": [
+        ".harness/runtime/evidence/feat-user-list-search-modal-optimize-20260318-browser.json"
+      ]
+    }
+  ],
+  "verification": {
+    "local": {
+      "lint": "passed",
+      "typecheck": "passed",
+      "test": "passed",
+      "build": "passed"
+    },
+    "browser": {
+      "pageAccess": "passed",
+      "searchPath": "passed",
+      "editModalPath": "failed",
+      "consoleCheck": "passed"
+    },
+    "reviewConclusion": {
+      "allowEnterPR": false,
+      "needHumanReview": true,
+      "reason": "浏览器验证尚未全部通过"
+    }
+  },
+  "gates": [
+    {
+      "id": "GATE-010",
+      "name": "browser verify 未通过",
+      "hit": true,
+      "blocking": true,
+      "summary": "编辑弹窗保存路径失败"
+    }
+  ],
+  "reviewTriggers": [
+    {
+      "id": "REVIEW-003",
+      "name": "证据不足",
+      "hit": true,
+      "summary": "浏览器验证缺少成功截图"
+    }
+  ]
+}

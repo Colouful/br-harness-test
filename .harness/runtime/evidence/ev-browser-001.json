@@ -1,0 +1,1 @@
+{"id":"ev-browser-001","featureId":"feat-user-list-search-modal-optimize-20260318","stage":"browser_verify","type":"browser","status":"failed","title":"浏览器验证 - 编辑弹窗保存路径","summary":"3/5 路径验证通过，2 路径失败","sourcePath":"./scripts/browser-verify/user-list-search.js","createdAt":"2026-03-18T14:50:00+08:00"}

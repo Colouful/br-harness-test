@@ -1,0 +1,89 @@
+{
+  "enabledGateCount": 10,
+  "enabledReviewTriggerCount": 6,
+  "enabledHookCount": 3,
+  "highRiskPathCount": 4,
+  "currentBlockingCount": 1,
+  "gates": [
+    {
+      "id": "GATE-001",
+      "name": "缺少 OpenSpec 变更目录",
+      "enabled": true,
+      "blocking": true,
+      "hitCount": 2,
+      "lastHitAt": "2026-03-18T11:00:00+08:00",
+      "scope": "所有前端中台项目",
+      "lastHitSummary": "某次 PR 未创建变更目录"
+    },
+    {
+      "id": "GATE-010",
+      "name": "browser verify 未通过",
+      "enabled": true,
+      "blocking": true,
+      "hitCount": 1,
+      "lastHitAt": "2026-03-18T14:50:00+08:00",
+      "scope": "所有前端中台项目",
+      "lastHitSummary": "编辑弹窗保存路径失败"
+    }
+  ],
+  "reviewTriggers": [
+    {
+      "id": "REVIEW-001",
+      "name": "高风险目录变更",
+      "enabled": true,
+      "hitCount": 1,
+      "lastFeature": "feat-role-detail-page-20260320",
+      "lastReason": "命中 src/router/**"
+    },
+    {
+      "id": "REVIEW-003",
+      "name": "证据不足",
+      "enabled": true,
+      "hitCount": 1,
+      "lastFeature": "feat-user-list-search-modal-optimize-20260318",
+      "lastReason": "浏览器验证缺少成功截图"
+    }
+  ],
+  "hooks": [
+    {
+      "name": "pre-commit",
+      "type": "pre-commit",
+      "enabled": true,
+      "command": "pnpm lint && node scripts/harness/check-staged.js"
+    },
+    {
+      "name": "pre-push",
+      "type": "pre-push",
+      "enabled": true,
+      "command": "pnpm typecheck && pnpm test"
+    },
+    {
+      "name": "pr-check",
+      "type": "pr-check",
+      "enabled": true,
+      "command": "pnpm verify && node scripts/harness/check-pr-gates.js"
+    }
+  ],
+  "highRiskPaths": [
+    {
+      "path": "src/router/**",
+      "reason": "路由结构变更影响范围大",
+      "extraReview": true
+    },
+    {
+      "path": "src/store/**",
+      "reason": "状态管理影响全局",
+      "extraReview": true
+    },
+    {
+      "path": "src/core/**",
+      "reason": "基础核心目录",
+      "extraReview": true
+    },
+    {
+      "path": "src/layouts/**",
+      "reason": "布局影响多个页面",
+      "extraReview": false
+    }
+  ]
+}

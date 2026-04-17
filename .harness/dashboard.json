@@ -1,0 +1,57 @@
+{
+  "activeFeatureCount": 3,
+  "blockedFeatureCount": 1,
+  "highRiskFeatureCount": 1,
+  "verifiedFeatureCount": 1,
+  "componentLibraryFeatureCount": 2,
+  "features": [
+    {
+      "id": "feat-user-list-search-modal-optimize-20260318",
+      "title": "用户列表页筛选与弹窗编辑优化",
+      "repo": "admin-web",
+      "projectType": "frontend-admin",
+      "useComponentLibrary": true,
+      "componentCatalogPath": "./component-catalog",
+      "figmaUrl": "https://figma.example.com/file/xxxx",
+      "currentStage": "browser_verify",
+      "status": "active",
+      "riskLevel": "medium",
+      "owner": "前端试点负责人",
+      "gateHitCount": 4,
+      "reviewTriggerCount": 1,
+      "verificationPassRate": 0.75,
+      "duplicateImplementationRisk": false,
+      "blockerSummary": "编辑弹窗保存路径尚未完成浏览器验证"
+    },
+    {
+      "id": "feat-order-list-filter-optimize-20260319",
+      "title": "订单列表筛选区布局优化",
+      "repo": "admin-web",
+      "projectType": "frontend-admin",
+      "useComponentLibrary": true,
+      "currentStage": "implementation",
+      "status": "active",
+      "riskLevel": "low",
+      "gateHitCount": 1,
+      "reviewTriggerCount": 0,
+      "verificationPassRate": 0.25,
+      "duplicateImplementationRisk": false,
+      "blockerSummary": ""
+    },
+    {
+      "id": "feat-role-detail-page-20260320",
+      "title": "角色详情页展示优化",
+      "repo": "admin-web",
+      "projectType": "frontend-admin",
+      "useComponentLibrary": false,
+      "currentStage": "design_decision",
+      "status": "blocked",
+      "riskLevel": "high",
+      "gateHitCount": 0,
+      "reviewTriggerCount": 1,
+      "verificationPassRate": 0.0,
+      "duplicateImplementationRisk": false,
+      "blockerSummary": "Figma 与现有权限模块边界冲突待确认"
+    }
+  ]
+}

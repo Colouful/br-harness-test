@@ -1,0 +1,66 @@
+{
+  "id": "feat-dashboard-stat-card-refactor-20260320",
+  "title": "仪表盘统计卡片重构",
+  "repo": "admin-web",
+  "projectType": "frontend-admin",
+  "useComponentLibrary": true,
+  "componentCatalogPath": "./component-catalog",
+  "figmaUrl": "https://figma.example.com/file/dashboard",
+  "currentStage": "implementation",
+  "status": "active",
+  "riskLevel": "low",
+  "owner": "前端开发A",
+  "gateHitCount": 0,
+  "reviewTriggerCount": 0,
+  "verificationPassRate": 1.0,
+  "duplicateImplementationRisk": false,
+  "blockerSummary": null,
+  "lifecycle": [
+    {
+      "stage": "requirement_definition",
+      "status": "passed",
+      "startedAt": "2026-03-20T09:00:00+08:00",
+      "endedAt": "2026-03-20T09:30:00+08:00",
+      "evidenceIds": ["ev-proposal-002"]
+    },
+    {
+      "stage": "design_decision",
+      "status": "passed",
+      "startedAt": "2026-03-20T09:30:00+08:00",
+      "endedAt": "2026-03-20T10:00:00+08:00",
+      "evidenceIds": ["ev-design-002"]
+    },
+    {
+      "stage": "implementation",
+      "status": "in_progress",
+      "startedAt": "2026-03-20T10:05:00+08:00",
+      "evidenceIds": ["ev-dev-002"]
+    },
+    {
+      "stage": "local_verify",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "browser_verify",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "code_review",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "pr_gate",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "merge_integration",
+      "status": "not_started",
+      "evidenceIds": []
+    }
+  ],
+  "lastUpdatedAt": "2026-03-20T12:00:00+08:00"
+}

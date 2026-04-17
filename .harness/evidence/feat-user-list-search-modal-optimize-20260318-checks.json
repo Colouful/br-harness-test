@@ -1,0 +1,15 @@
+{
+  "id": "ev-check-001",
+  "featureId": "feat-user-list-search-modal-optimize-20260318",
+  "type": "check",
+  "stage": "local_verify",
+  "status": "passed",
+  "summary": "lint、typecheck、test、build 全部通过",
+  "createdAt": "2026-03-18T14:40:00+08:00",
+  "details": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "test": "passed",
+    "build": "passed"
+  }
+}

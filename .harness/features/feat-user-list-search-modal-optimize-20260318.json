@@ -1,0 +1,82 @@
+{
+  "id": "feat-user-list-search-modal-optimize-20260318",
+  "title": "用户列表页筛选与弹窗编辑优化",
+  "repo": "admin-web",
+  "projectType": "frontend-admin",
+  "useComponentLibrary": true,
+  "componentCatalogPath": "./component-catalog",
+  "figmaUrl": "https://figma.example.com/file/xxxx",
+  "currentStage": "browser_verify",
+  "status": "active",
+  "riskLevel": "medium",
+  "owner": "前端试点负责人",
+  "gateHitCount": 4,
+  "reviewTriggerCount": 1,
+  "verificationPassRate": 0.75,
+  "duplicateImplementationRisk": false,
+  "blockerSummary": "编辑弹窗保存路径尚未完成浏览器验证",
+  "lifecycle": [
+    {
+      "stage": "requirement_definition",
+      "status": "passed",
+      "startedAt": "2026-03-18T09:00:00+08:00",
+      "endedAt": "2026-03-18T09:40:00+08:00",
+      "evidenceIds": [
+        "ev-proposal-001"
+      ]
+    },
+    {
+      "stage": "design_decision",
+      "status": "passed",
+      "startedAt": "2026-03-18T09:40:00+08:00",
+      "endedAt": "2026-03-18T10:40:00+08:00",
+      "evidenceIds": [
+        "ev-design-001"
+      ]
+    },
+    {
+      "stage": "implementation",
+      "status": "passed",
+      "startedAt": "2026-03-18T10:45:00+08:00",
+      "endedAt": "2026-03-18T14:10:00+08:00",
+      "evidenceIds": [
+        "ev-task-001",
+        "ev-dev-001"
+      ]
+    },
+    {
+      "stage": "local_verify",
+      "status": "passed",
+      "startedAt": "2026-03-18T14:15:00+08:00",
+      "endedAt": "2026-03-18T14:40:00+08:00",
+      "evidenceIds": [
+        "ev-check-001"
+      ]
+    },
+    {
+      "stage": "browser_verify",
+      "status": "in_progress",
+      "startedAt": "2026-03-18T14:45:00+08:00",
+      "evidenceIds": [
+        "ev-browser-001"
+      ],
+      "blockerReason": "编辑弹窗保存路径未全部通过"
+    },
+    {
+      "stage": "code_review",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "pr_gate",
+      "status": "not_started",
+      "evidenceIds": []
+    },
+    {
+      "stage": "merge_integration",
+      "status": "not_started",
+      "evidenceIds": []
+    }
+  ],
+  "lastUpdatedAt": "2026-03-18T14:50:00+08:00"
+}

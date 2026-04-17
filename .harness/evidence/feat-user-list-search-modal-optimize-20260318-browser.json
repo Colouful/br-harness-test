@@ -1,0 +1,25 @@
+{
+  "id": "ev-browser-001",
+  "featureId": "feat-user-list-search-modal-optimize-20260318",
+  "type": "browser",
+  "stage": "browser_verify",
+  "status": "failed",
+  "summary": "页面可访问与查询路径通过，编辑弹窗保存路径失败",
+  "createdAt": "2026-03-18T14:50:00+08:00",
+  "artifacts": {
+    "screenshots": [
+      ".harness/runtime/evidence/screenshots/user-list-page.png",
+      ".harness/runtime/evidence/screenshots/user-edit-modal.png"
+    ],
+    "logs": [
+      ".harness/runtime/evidence/logs/browser-verify.log"
+    ]
+  },
+  "details": {
+    "pageAccess": "passed",
+    "searchPath": "passed",
+    "editModalPath": "failed",
+    "consoleCheck": "passed",
+    "errorMessage": "保存后成功提示断言未命中"
+  }
+}
